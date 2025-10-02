@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree View for Lines -->
+        <record id="view_my_custom_model_line_tree" model="ir.ui.view">
+            <field name="name">my.custom.model.line.tree</field>
+            <field name="model">my.custom.model.line</field>
+            <field name="arch" type="xml">
+                <list string="Model Lines">
+                    <field name="sequence" widget="handle"/>
+                    <field name="order_id"/>
+                    <field name="name"/>
+                    <field name="quantity"/>
+                    <field name="price"/>
+                    <field name="discount" decoration-bf="1"/>
+                    <field name="subtotal"/>
+                    <field name="tax_amount"/>
+                    <field name="grand_total"/>
+                    <field name="total"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View for Lines -->
+        <record id="view_my_custom_model_line_form" model="ir.ui.view">
+            <field name="name">my.custom.model.line.form</field>
+            <field name="model">my.custom.model.line</field>
+            <field name="arch" type="xml">
+                <form string="Model Line">
+                    <sheet>
+                        <group>
+                            <field name="order_id"/>
+                            <field name="name" readonly="order_id.state == 'confirmed'"/>
+                            <field name="sequence" readonly="order_id.state == 'confirmed'"/>
+                            <field name="quantity" readonly="order_id.state == 'confirmed'"/>
+                            <field name="price" readonly="order_id.state == 'confirmed'"/>
+                            <field name="discount" style="font-weight: bold;"/>
+                            <field name="delivery_days" readonly="order_id.state == 'confirmed'"/>
+                            <field name="expected_coefficient" readonly="order_id.state == 'confirmed'"/>
+                            <field name="min_coefficient" readonly="order_id.state == 'confirmed'"/>
+                            <field name="purchasing_cost" readonly="order_id.state == 'confirmed'"/>
+                            <field name="subtotal" readonly="1"/>
+                            <field name="tax_amount" readonly="1"/>
+                            <field name="grand_total" readonly="1"/>
+                            <field name="total" readonly="1"/>
+                            <field name="active" readonly="order_id.state == 'confirmed'"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>
